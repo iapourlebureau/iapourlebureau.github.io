@@ -179,25 +179,49 @@ body {
 
 .bandeau--jaquette .promesse strong { color: var(--sur-nuit); font-weight: 600; }
 
-/* Le bouton d'achat, ajoute le 29 novembre 2026 a la demande de l'auteur. Il
-   reste visible sur telephone, contrairement a l'adresse et a la ligne maj. */
-.bandeau--jaquette .achat { margin-top: 22px; }
+/* Le bouton d'achat, ajoute le 29 novembre 2026 a la demande de l'auteur, puis
+   habille en petit livre relie : un dos plus sombre a gauche (coins carres de
+   ce cote, arrondis cote tranche), la lueur orange de la lampe de couverture en
+   halo, et au survol il se souleve en prenant l'inclinaison de la jaquette.
+   Il reste visible et sur une ligne sur telephone, sans son pictogramme. */
+.bandeau--jaquette .achat { margin-top: 24px; }
 .bandeau--jaquette .achat a {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 4px;
-  background: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px 14px 22px;
+  border-radius: 2px 10px 10px 2px;
+  background: linear-gradient(180deg, #f3a06c 0%, var(--orange) 52%, #d8703a 100%);
   color: #16161a;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 17px;
+  letter-spacing: 0.005em;
   text-decoration: none;
+  box-shadow:
+    inset 6px 0 0 #a4502a,
+    inset 7px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 14px 34px -10px rgba(232, 131, 74, 0.6);
 }
-.bandeau--jaquette .isbn { margin-top: 10px; font-size: 14px; color: #a2978a; }
-.bandeau--jaquette .achat a:hover { text-decoration: underline; }
-.bandeau--jaquette .achat a:focus-visible { outline: 3px solid var(--sur-nuit); outline-offset: 3px; }
+.bandeau--jaquette .achat-livre { flex: none; margin-left: 4px; }
+.bandeau--jaquette .achat a:hover,
+.bandeau--jaquette .achat a:focus-visible {
+  box-shadow:
+    inset 6px 0 0 #a4502a,
+    inset 7px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 20px 44px -10px rgba(232, 131, 74, 0.85);
+}
+.bandeau--jaquette .achat a:focus-visible { outline: 3px solid var(--sur-nuit); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .bandeau--jaquette .achat a { transition: transform 180ms ease, box-shadow 180ms ease; }
+  .bandeau--jaquette .achat a:hover { transform: translateY(-2px) rotate(-1.2deg); }
+}
+.bandeau--jaquette .isbn { margin-top: 12px; font-size: 14px; color: #a2978a; }
 @media (max-width: 760px) {
-  .bandeau--jaquette .achat { margin-top: 14px; }
-  .bandeau--jaquette .achat a { padding: 10px 12px; font-size: 14px; white-space: nowrap; }
+  .bandeau--jaquette .achat { margin-top: 16px; }
+  .bandeau--jaquette .achat a { padding: 11px 14px 11px 16px; font-size: 14px; white-space: nowrap; }
+  .bandeau--jaquette .achat-livre { display: none; }
 }
 
 .jaquette {
@@ -935,7 +959,7 @@ figure.capture figcaption { margin-top: 8px; font-size: 14.5px;
       <p class="promesse"><strong>L’IA pour le bureau</strong>. 12 tâches testées en réel, du fichier brut au livrable fini.</p>
       <span class="adresse">iapourlebureau.github.io</span>
       <p class="maj">Le livre n'imprime que leur adresse&nbsp;: les prompts vivent ici.</p>
-      <p class="achat"><a href="https://www.amazon.fr/dp/B0HT7CVHJY" rel="noopener">Pour acheter le livre, cliquez ici</a></p>
+      <p class="achat"><a href="https://www.amazon.fr/dp/B0HT7CVHJY" rel="noopener"><svg class="achat-livre" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Zm0 0V19.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Pour acheter le livre, cliquez ici</a></p>
       <p class="isbn">Broché · ISBN&nbsp;979-8146221670</p>
     </div>
     <div class="couv">
